@@ -24,3 +24,7 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 
 - **GitHub Pages:** Settings > Pages > Deploy from a branch > `main` / root. (On a free GitHub plan the repository must be public.)
 - **Vercel:** import the repository; framework preset "Other", no build command, output directory `.`.
+
+## Meet the Watch Girl page
+
+A fun personal page about Moyinoluwa lives in `me/index.html`. On GitHub Pages it opens at `/me/` beside the shop.
