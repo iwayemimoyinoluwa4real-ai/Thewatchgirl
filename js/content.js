@@ -6,14 +6,39 @@
   ============================================================
 */
 
-/* ---------- 1. SHOP ----------
-   image: put the photo in images/products/ and write its path,
-          or leave "" to show the brand placeholder.
-   tag: a short category shown above the name.
+/* ---------- 0. HERO PHOTOS ----------
+   Your own pictures for the background of the top section.
+   Put them in images/hero/ and list them here, e.g.
+     ["images/hero/1.jpg", "images/hero/2.jpg"]
+   With more than one, they fade from one to the next.
+   Leave it empty [] to show the drawn gold watch instead.
+*/
+window.TWG_HERO_PHOTOS = [];
+
+/* ---------- 1. COLLECTIONS ----------
+   The four options under "Explore all our collections".
+   id is used in links (e.g. #shop-watches), so keep it short.
+*/
+window.TWG_COLLECTIONS = [
+  { id: "watches",    label: "Shop watches" },
+  { id: "moissanite", label: "Shop moissanite accessories" },
+  { id: "eyewear",    label: "Shop eyewears" },
+  { id: "boxes",      label: "Shop watch boxes" }
+];
+
+/* ---------- 2. SHOP ----------
+   collection: one of the ids above.
+   code: the product code clients paste into Ask Watch Girl.
+         Keep each one different, e.g. TWB-W01, TWB-W02, TWB-M01.
+   tag: a short line shown above the name.
    price: e.g. "₦85,000", or "" to show "Ask for price".
+   image: put the photo in images/products/ and write its path,
+          or leave "" to show a plain placeholder.
 */
 window.TWG_PRODUCTS = [
   {
+    code: "TWB-W01",
+    collection: "watches",
     name: "AP x Swatch Royal Pop",
     note: "The full collection, all 8 colorways. Ask which ones are still available.",
     tag: "Collection",
@@ -21,13 +46,8 @@ window.TWG_PRODUCTS = [
     image: ""
   },
   {
-    name: "TheWatchgirl Watch Box",
-    note: "Our branded box to keep your watches dust-free, scratch-free and beautifully displayed.",
-    tag: "Watch storage",
-    price: "",
-    image: ""
-  },
-  {
+    code: "TWB-W02",
+    collection: "watches",
     name: "Everyday & Dress Watches",
     note: "Quartz and automatic pieces for work, church, owambe and everything in between.",
     tag: "Everyday",
@@ -35,15 +55,26 @@ window.TWG_PRODUCTS = [
     image: ""
   },
   {
+    code: "TWB-E01",
+    collection: "eyewear",
     name: "Eyewear",
     note: "Frames and sunglasses, picked with the same eye we use for watches.",
     tag: "Frames and sunglasses",
     price: "",
     image: ""
+  },
+  {
+    code: "TWB-B01",
+    collection: "boxes",
+    name: "TheWatchgirl Watch Box",
+    note: "Our branded box to keep your watches dust-free, scratch-free and beautifully displayed.",
+    tag: "Watch storage",
+    price: "",
+    image: ""
   }
 ];
 
-/* ---------- 2. CAROUSELS & WATCH TALKS ----------
+/* ---------- 3. CAROUSELS & WATCH TALKS ----------
    One entry per carousel post you have shared.
    slides: the images of that carousel, in order, e.g.
      ["images/carousels/water-resistance/1.jpg",
@@ -84,7 +115,7 @@ window.TWG_CAROUSELS = [
   }
 ];
 
-/* ---------- 3. QUESTIONS & ANSWERS ----------
+/* ---------- 4. QUESTIONS & ANSWERS ----------
    When a client sends you a question, add it here with your answer.
    Newest at the top.
 */

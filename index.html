@@ -41,14 +41,26 @@
 
   <main id="main">
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" id="hero">
+      <div class="hero-photos" id="hero-photos" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="label">Educate first, sell second</p>
           <h1>Before I show you what to buy, <span class="accent">I teach you why</span></h1>
-          <p class="lead">Good morning, beautiful and blessed people of the brand. TheWatchgirl Brand sells watches, watch boxes and eyewear, each one explained before it's sold, and delivers across Nigeria.</p>
+          <p class="lead">Good morning, beautiful and blessed people of the brand. TheWatchgirl Brand sells watches, moissanite accessories, eyewear and watch boxes, each one explained before it's sold, and delivers across Nigeria.</p>
           <div class="hero-actions">
-            <a class="btn btn-gold" href="#shop">Shop the collection</a>
+            <div class="explore">
+              <button class="btn btn-gold" id="explore-btn" type="button" aria-expanded="false" aria-controls="explore-menu">
+                Explore all our collections
+                <svg class="chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="explore-menu" id="explore-menu" hidden>
+                <a href="#shop-watches">Shop watches</a>
+                <a href="#shop-moissanite">Shop moissanite accessories</a>
+                <a href="#shop-eyewear">Shop eyewears</a>
+                <a href="#shop-boxes">Shop watch boxes</a>
+              </div>
+            </div>
             <a class="btn btn-ghost" data-catalog href="#contact">View the catalog</a>
           </div>
         </div>
@@ -95,10 +107,15 @@
       <div class="wrap">
         <div class="section-head">
           <p class="label">The shop</p>
-          <h2>Watches, boxes and eyewear</h2>
-          <p>Ask about any piece on WhatsApp for price, colours and delivery. The full stock is in the catalog.</p>
+          <h2>Our collections</h2>
+          <p>Every piece has a code. Tap Ask about this, or paste the code into Ask Watch Girl, and I'll tell you the price, colours and delivery.</p>
         </div>
+        <div class="tabs" id="shop-tabs" role="tablist" aria-label="Collections"></div>
         <div class="products" id="products"></div>
+        <div class="shop-empty" id="shop-empty" hidden>
+          <p>New pieces for this collection are on the way. Ask on WhatsApp for what's in stock right now.</p>
+          <a class="btn btn-dark btn-sm" id="shop-empty-ask" data-wa="Hello Watch Girl! What do you have in stock right now?" href="#contact">Ask what's in stock</a>
+        </div>
         <div class="center">
           <a class="btn btn-quiet" data-catalog href="#contact">Open the WhatsApp catalog</a>
         </div>
@@ -127,10 +144,13 @@
         <div class="qa-ask">
           <p class="label">Ask Watch Girl</p>
           <h2>Got a question about your watch?</h2>
-          <p>Ask anything: care, sizing, water resistance, battery or movement. Your question comes straight to me on WhatsApp, and I'll answer you there. The most helpful ones get posted here for everyone.</p>
+          <p>Ask anything: care, sizing, water resistance, battery or movement. Asking about something in the shop? Paste its product code. Your question comes straight to me on WhatsApp, and I'll answer you there. The most helpful ones get posted here for everyone.</p>
           <form id="ask-form" class="ask-form" novalidate>
             <label for="ask-name">Your name</label>
             <input id="ask-name" name="name" type="text" autocomplete="name" placeholder="e.g. Adaeze">
+            <label for="ask-code">Product code (optional)</label>
+            <input id="ask-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. TWB-W01">
+            <p class="code-match" id="code-match" aria-live="polite" hidden></p>
             <label for="ask-watch">Your watch (optional)</label>
             <input id="ask-watch" name="watch" type="text" placeholder="Brand and model, if you know it">
             <label for="ask-q">Your question</label>

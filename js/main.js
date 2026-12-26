@@ -68,13 +68,63 @@
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; a.hidden = false; }
   });
 
-  var watchSvg = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="24" y="2" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.75"/><rect x="24" y="50" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M32 21v11l7 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><rect x="51" y="29" width="4" height="6" rx="1" fill="currentColor"/></svg>';
+
+  /* Hero photos */
+  var heroPhotos = (window.TWG_HERO_PHOTOS || []).filter(Boolean);
+  if (heroPhotos.length) {
+    var hero = $("#hero"), layer = $("#hero-photos");
+    hero.classList.add("has-photos");
+    heroPhotos.forEach(function (src, i) {
+      var d = el("div", "hero-photo" + (i === 0 ? " on" : ""));
+      d.style.backgroundImage = "url('" + String(src).replace(/'/g, "%27") + "')";
+      layer.appendChild(d);
+    });
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (heroPhotos.length > 1 && !reduceMotion) {
+      var shown = 0, slides = $all(".hero-photo", layer);
+      setInterval(function () {
+        slides[shown].classList.remove("on");
+        shown = (shown + 1) % slides.length;
+        slides[shown].classList.add("on");
+      }, 6000);
+    }
+  }
+
+  /* Collections menu under the main button */
+  var collections = window.TWG_COLLECTIONS || [];
+  var products = window.TWG_PRODUCTS || [];
+  var exploreBtn = $("#explore-btn"), exploreMenu = $("#explore-menu");
+  if (collections.length) {
+    exploreMenu.innerHTML = "";
+    collections.forEach(function (c) {
+      var a = el("a", null, c.label);
+      a.href = "#shop-" + c.id;
+      exploreMenu.appendChild(a);
+    });
+  }
+  function setMenu(open) {
+    exploreMenu.hidden = !open;
+    exploreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  exploreBtn.addEventListener("click", function () { setMenu(exploreMenu.hidden); });
+  exploreMenu.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+  document.addEventListener("click", function (e) {
+    if (!exploreMenu.hidden && !e.target.closest(".explore")) setMenu(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !exploreMenu.hidden) { setMenu(false); exploreBtn.focus(); }
+  });
 
   /* Shop */
-  var products = window.TWG_PRODUCTS || [];
-  var productWrap = $("#products");
+  var watchSvg = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="24" y="2" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.75"/><rect x="24" y="50" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M32 21v11l7 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><rect x="51" y="29" width="4" height="6" rx="1" fill="currentColor"/></svg>';
+  var productWrap = $("#products"), tabsWrap = $("#shop-tabs"), shopEmpty = $("#shop-empty");
+  var byCode = {};
+
   products.forEach(function (p) {
+    var code = String(p.code || "").trim().toUpperCase();
+    if (code) byCode[code] = p;
     var card = el("article", "product");
+    card.dataset.collection = p.collection || "";
     var media = el("div", "product-media");
     if (p.image) {
       var img = el("img"); img.src = p.image; img.alt = p.name; img.loading = "lazy";
@@ -86,16 +136,99 @@
     if (p.tag) body.appendChild(el("p", "product-cat", p.tag));
     body.appendChild(el("h3", null, p.name));
     body.appendChild(el("p", "note", p.note));
-    var foot = el("div", "product-foot");
-    foot.appendChild(el("span", "price", p.price || "Ask for price"));
-    var btn = el("a", "btn btn-dark btn-sm", "Ask on WhatsApp");
-    btn.setAttribute("data-wa", "Hello Watch Girl! I'm interested in: " + p.name + ". Is it available, and how much is it?");
-    btn.href = "#contact";
-    foot.appendChild(btn);
-    body.appendChild(foot);
+    var meta = el("div", "product-meta");
+    meta.appendChild(el("span", "price", p.price || "Ask for price"));
+    if (code) {
+      var chip = el("button", "code-chip");
+      chip.type = "button";
+      chip.setAttribute("aria-label", "Copy product code " + code);
+      chip.appendChild(el("span", "code-label", "Code"));
+      chip.appendChild(el("span", "code-value", code));
+      chip.addEventListener("click", function () { copyCode(code); });
+      meta.appendChild(chip);
+    }
+    body.appendChild(meta);
+    var ask = el("button", "btn btn-dark btn-sm ask-btn", "Ask about this");
+    ask.type = "button";
+    ask.addEventListener("click", function () { askAbout(code, p.name); });
+    body.appendChild(ask);
     card.appendChild(media); card.appendChild(body);
     productWrap.appendChild(card);
   });
+
+  function copyCode(code) {
+    function done() { toast("Copied " + code + ". Paste it in Ask Watch Girl."); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(code).then(done, function () { toast("Your product code is " + code); });
+    } else {
+      toast("Your product code is " + code);
+    }
+  }
+
+  /* Collection tabs */
+  var tabs = [{ id: "all", label: "All" }].concat(collections.map(function (c) {
+    return { id: c.id, label: c.label.replace(/^Shop\s+/i, "").replace(/^./, function (m) { return m.toUpperCase(); }) };
+  }));
+  tabs.forEach(function (t) {
+    var b = el("button", "tab", t.label);
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.dataset.id = t.id;
+    b.addEventListener("click", function () {
+      showCollection(t.id);
+      if (history.replaceState) history.replaceState(null, "", t.id === "all" ? "#shop" : "#shop-" + t.id);
+    });
+    tabsWrap.appendChild(b);
+  });
+  function showCollection(id) {
+    var shown = 0;
+    $all(".product", productWrap).forEach(function (card) {
+      var hit = id === "all" || card.dataset.collection === id;
+      card.hidden = !hit; if (hit) shown++;
+    });
+    $all(".tab", tabsWrap).forEach(function (b) {
+      b.setAttribute("aria-selected", b.dataset.id === id ? "true" : "false");
+    });
+    shopEmpty.hidden = shown !== 0;
+    if (shown === 0) {
+      var c = collections.filter(function (x) { return x.id === id; })[0];
+      var what = c ? c.label.replace(/^Shop\s+/i, "") : "this collection";
+      var a = $("#shop-empty-ask");
+      a.setAttribute("data-wa", "Hello Watch Girl! What " + what + " do you have in stock right now?");
+      if (number) a.href = waLink(a.getAttribute("data-wa"));
+    }
+  }
+  function routeFromHash() {
+    var m = /^#shop-([\w-]+)$/.exec(location.hash);
+    if (m && collections.some(function (c) { return c.id === m[1]; })) {
+      showCollection(m[1]);
+      $("#shop").scrollIntoView({ behavior: "smooth", block: "start" });
+      return true;
+    }
+    return false;
+  }
+  if (!routeFromHash()) showCollection("all");
+  window.addEventListener("hashchange", routeFromHash);
+
+  /* Product codes in Ask Watch Girl */
+  var codeInput = $("#ask-code"), codeMatch = $("#code-match");
+  function checkCode() {
+    var v = codeInput.value.trim().toUpperCase();
+    if (!v) { codeMatch.hidden = true; return; }
+    var p = byCode[v];
+    codeMatch.hidden = false;
+    codeMatch.textContent = p ? v + ": " + p.name : "We can't find that code yet, but send it anyway and I'll check.";
+    codeMatch.classList.toggle("miss", !p);
+  }
+  codeInput.addEventListener("input", checkCode);
+  function askAbout(code, name) {
+    codeInput.value = code || "";
+    checkCode();
+    var q = $("#ask-q");
+    if (!q.value.trim()) q.value = "I'd like to know more about " + name + ". Is it available, and how much is it?";
+    $("#qa").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { q.focus({ preventScroll: true }); }, 400);
+  }
 
   /* Carousels */
   var talks = window.TWG_CAROUSELS || [];
@@ -214,11 +347,13 @@
   $("#ask-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var name = $("#ask-name").value.trim(), watch = $("#ask-watch").value.trim(), q = $("#ask-q").value.trim();
+    var code = codeInput.value.trim().toUpperCase(), item = byCode[code];
     var err = $("#ask-error");
     if (!q) { err.hidden = false; $("#ask-q").focus(); return; }
     err.hidden = true;
     var msg = "Hello Watch Girl! I have a watch question." +
       (name ? "\nName: " + name : "") +
+      (code ? "\nProduct code: " + code + (item ? " (" + item.name + ")" : "") : "") +
       (watch ? "\nWatch: " + watch : "") +
       "\nQuestion: " + q;
     var href = waLink(msg);

@@ -7,7 +7,8 @@ The shop and education site for TheWatchgirl Brand. Plain HTML, CSS and JavaScri
 | What | File |
 | --- | --- |
 | WhatsApp number, catalog link, TikTok/Instagram | `js/config.js` |
-| Shop items, carousels, answered questions | `js/content.js` |
+| Hero background photos, the four collections, shop items and their codes, carousels, answered questions | `js/content.js` |
+| Hero photos | `images/hero/` (see the README there) |
 | Carousel slide images | `images/carousels/` (see the README there) |
 | Product photos | `images/products/` |
 | Colours and fonts | top of `css/styles.css` (brand slate `#28353E`, gold `#C9A45C`) |
@@ -15,6 +16,14 @@ The shop and education site for TheWatchgirl Brand. Plain HTML, CSS and JavaScri
 ## Questions and answers
 
 Clients fill in the "Ask Watch Girl" form; it opens WhatsApp with their question ready to send to the brand's number. To publish an answer, add it to `TWG_QA` in `js/content.js`.
+
+## Product codes
+
+Every product in `TWG_PRODUCTS` has a `code` (e.g. `TWB-W01`). Clients tap the code to copy it, or tap "Ask about this" to fill it into the Ask Watch Girl form. The code and product name arrive in the WhatsApp message. Suggested pattern: W for watches, M for moissanite accessories, E for eyewear, B for watch boxes.
+
+## Collections
+
+"Explore all our collections" opens the four options in `TWG_COLLECTIONS`. Each opens the shop filtered to that collection, and has its own link: `#shop-watches`, `#shop-moissanite`, `#shop-eyewear`, `#shop-boxes`.
 
 ## Preview locally
 

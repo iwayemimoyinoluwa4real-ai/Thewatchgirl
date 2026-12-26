@@ -132,7 +132,49 @@ h3 { font-family: var(--sans); font-weight: 500; font-size: 18px; line-height: 2
 }
 
 /* Hero: text on the left, the watch on the right */
-.hero { background: var(--slate); color: var(--on-dark); }
+.hero { background: var(--slate); color: var(--on-dark); position: relative; }
+.hero-inner { position: relative; z-index: 2; }
+
+/* Her own photos behind the hero, with a slate veil so the text stays readable */
+.hero-photos { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.hero-photo {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  opacity: 0; transition: opacity 1.2s var(--ease);
+}
+.hero-photo.on { opacity: 1; }
+.hero.has-photos::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, rgba(30, 40, 47, .92) 0%, rgba(30, 40, 47, .72) 55%, rgba(30, 40, 47, .35) 100%);
+}
+.hero.has-photos .hero-visual { display: none; }
+.hero.has-photos .hero-inner { grid-template-columns: minmax(0, 640px); }
+@media (max-width: 860px) {
+  .hero.has-photos::after { background: rgba(30, 40, 47, .78); }
+  .hero.has-photos .hero-inner { padding-block: 64px; min-height: 72svh; }
+}
+
+/* Explore all our collections */
+.explore { position: relative; }
+.explore .chev { margin-left: 8px; transition: transform .16s var(--ease); }
+#explore-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.explore-menu {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 20;
+  min-width: 280px; padding: 8px;
+  background: var(--card); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+  display: grid; gap: 2px;
+  animation: menu-in .18s var(--ease);
+}
+.explore-menu[hidden] { display: none; }
+.explore-menu a {
+  display: flex; align-items: center; height: 40px; padding: 0 12px;
+  border-radius: 6px; text-decoration: none; font-size: 15px;
+  transition: background-color .12s var(--ease);
+}
+.explore-menu a:hover, .explore-menu a:focus-visible { background: var(--raised); }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .hero-inner {
   display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 48px;
   min-height: min(calc(100svh - 64px), 820px);
@@ -172,9 +214,38 @@ h3 { font-family: var(--sans); font-weight: 500; font-size: 18px; line-height: 2
 .placeholder svg { width: 56px; height: 56px; opacity: .5; }
 .product-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
 .product-cat { font-size: 13px; line-height: 20px; color: var(--ink-3); margin: 0 0 4px; }
-.product-body p.note { color: var(--ink-2); font-size: 15px; line-height: 22px; flex: 1; margin: 0 0 20px; }
-.product-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.product-body p.note { color: var(--ink-2); font-size: 15px; line-height: 22px; flex: 1; margin: 0 0 16px; }
 .price { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); font-size: 15px; }
+.product-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.code-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--paper);
+  font: 12px/1 var(--sans); color: var(--ink-2); cursor: pointer;
+  transition: border-color .12s var(--ease);
+}
+.code-chip:hover { border-color: rgba(31, 27, 22, .24); }
+.code-label { color: var(--ink-3); }
+.code-value { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink); letter-spacing: .02em; }
+.ask-btn { width: 100%; }
+
+/* Collection tabs */
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 24px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; height: 36px; padding: 0 14px; border-radius: var(--r-control);
+  border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
+  font: 500 14px/1 var(--sans); cursor: pointer;
+  transition: background-color .12s var(--ease), color .12s var(--ease), border-color .12s var(--ease);
+}
+.tab:hover { color: var(--ink); border-color: rgba(31, 27, 22, .2); }
+.tab[aria-selected="true"] { background: var(--slate); border-color: var(--slate); color: var(--on-dark); }
+.shop-empty {
+  background: var(--card); border: 1px dashed rgba(31, 27, 22, .18); border-radius: var(--r-card);
+  padding: 32px 24px; text-align: center; color: var(--ink-2);
+}
+.shop-empty p { max-width: 40ch; margin: 0 auto 16px; }
+.code-match { font-size: 13px; line-height: 20px; color: var(--ink-2); margin: 0; }
+.code-match.miss { color: var(--ink-3); }
 
 /* Watch Talks rail */
 .rail-wrap { position: relative; }
