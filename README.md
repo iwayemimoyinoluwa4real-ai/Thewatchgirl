@@ -1,1 +1,26 @@
-# Thewatchgirl
+# TheWatchgirl Brand website
+
+The shop and education site for TheWatchgirl Brand. Plain HTML, CSS and JavaScript, so it runs on GitHub Pages now and on Vercel later with no build step.
+
+## Where to change things
+
+| What | File |
+| --- | --- |
+| WhatsApp number, catalog link, TikTok/Instagram | `js/config.js` |
+| Shop items, carousels, answered questions | `js/content.js` |
+| Carousel slide images | `images/carousels/` (see the README there) |
+| Product photos | `images/products/` |
+| Colours and fonts | top of `css/styles.css` (brand slate `#28353E`, gold `#C9A45C`) |
+
+## Questions and answers
+
+Clients fill in the "Ask Watch Girl" form; it opens WhatsApp with their question ready to send to the brand's number. To publish an answer, add it to `TWG_QA` in `js/content.js`.
+
+## Preview locally
+
+Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit http://localhost:8000.
+
+## Hosting
+
+- **GitHub Pages:** Settings > Pages > Deploy from a branch > `main` / root. (On a free GitHub plan the repository must be public.)
+- **Vercel:** import the repository; framework preset "Other", no build command, output directory `.`.

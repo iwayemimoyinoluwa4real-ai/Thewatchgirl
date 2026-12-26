@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TheWatchgirl Brand | Watches, taught before they're sold</title>
+  <meta name="description" content="TheWatchgirl Brand: watches, watch boxes and eyewear in Nigeria. Educate first, sell second. Shop, learn with Watch Talks, and ask your watch questions.">
+  <meta name="theme-color" content="#28353E">
+  <meta property="og:title" content="TheWatchgirl Brand">
+  <meta property="og:description" content="Before I show you what to buy, I teach you why.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="TheWatchgirl Brand home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8v8l5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="logo-text">TheWatchgirl<span>Brand</span></span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav" class="nav">
+        <a href="#shop">Shop</a>
+        <a href="#talks">Watch Talks</a>
+        <a href="#qa">Ask Watch Girl</a>
+        <a href="#about">About</a>
+        <a class="btn btn-gold btn-sm" data-wa="Hello Watch Girl! I'd like to make an enquiry." href="#contact">WhatsApp us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Educate first, sell second</p>
+        <h1>Before I show you what to buy,<br><em>I teach you why.</em></h1>
+        <p class="lead">Good morning, beautiful and blessed people of the brand. Welcome to TheWatchgirl Brand: watches, watch boxes and eyewear, chosen with care and delivered across Nigeria.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#shop">Shop the collection</a>
+          <a class="btn btn-ghost" data-catalog href="#contact">View our catalog</a>
+        </div>
+      </div>
+      <div class="hero-dial" aria-hidden="true">
+        <div class="dial">
+          <span class="hand hour"></span><span class="hand minute"></span><span class="hand second"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="section" id="shop">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">The shop</p>
+          <h2>Pieces worth wearing</h2>
+          <p>Tap any piece to ask about price, colours and delivery on WhatsApp. Our full stock lives in the catalog.</p>
+        </div>
+        <div class="products" id="products"></div>
+        <div class="center">
+          <a class="btn btn-dark" data-catalog href="#contact">Open the full WhatsApp catalog</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WATCH TALKS CAROUSELS -->
+    <section class="section section-dark" id="talks">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Watch Talks with Watch Girl</p>
+          <h2>Every carousel, all in one place</h2>
+          <p>The lessons we've shared with our community. Tap a card to swipe through it.</p>
+        </div>
+        <div class="rail-wrap">
+          <button class="rail-btn prev" aria-label="Scroll left">&#8249;</button>
+          <div class="rail" id="rail" tabindex="0" aria-label="Watch Talks carousels"></div>
+          <button class="rail-btn next" aria-label="Scroll right">&#8250;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Q&A -->
+    <section class="section" id="qa">
+      <div class="wrap qa-grid">
+        <div class="qa-ask">
+          <p class="eyebrow">Ask Watch Girl</p>
+          <h2>Got a question about your watch?</h2>
+          <p>Ask anything: care, sizing, water resistance, battery or movement. Your question comes straight to me on WhatsApp, and I'll answer you there. The most helpful ones get posted here for everyone.</p>
+          <form id="ask-form" class="ask-form" novalidate>
+            <label for="ask-name">Your name</label>
+            <input id="ask-name" name="name" type="text" autocomplete="name" placeholder="e.g. Adaeze">
+            <label for="ask-watch">Your watch (optional)</label>
+            <input id="ask-watch" name="watch" type="text" placeholder="Brand and model, if you know it">
+            <label for="ask-q">Your question</label>
+            <textarea id="ask-q" name="question" rows="4" required placeholder="Type your question here"></textarea>
+            <p class="form-error" id="ask-error" role="alert" hidden>Please type your question first.</p>
+            <button class="btn btn-gold" type="submit">Send my question on WhatsApp</button>
+          </form>
+        </div>
+        <div class="qa-answers">
+          <div class="qa-tools">
+            <h3>Answered questions</h3>
+            <input id="qa-search" type="search" placeholder="Search answers" aria-label="Search answered questions">
+          </div>
+          <div id="qa-list" class="qa-list"></div>
+          <p class="qa-empty" id="qa-empty" hidden>No answers match yet. Ask it, and I'll answer!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section section-cream" id="about">
+      <div class="wrap about">
+        <div>
+          <p class="eyebrow">Our story</p>
+          <h2>A watch brand that teaches</h2>
+          <p>TheWatchgirl Brand started in 2022 with one simple belief: you should understand what you're wearing. So we educate first and sell second. We use the right words (it's water resistant, never waterproof), we tell you the truth about every piece, and we'd rather you buy once and buy well.</p>
+          <p>Through Watch Talks with Watch Girl, our community learns the language of watches: the case, the crown, the dial, the strap or bracelet, and the stories behind them.</p>
+        </div>
+        <ul class="promises">
+          <li><strong>Honest advice</strong><span>We explain before we sell, every single time.</span></li>
+          <li><strong>Nationwide delivery</strong><span>We deliver to states across Nigeria.</span></li>
+          <li><strong>Real community</strong><span>Join the conversation on WhatsApp and TikTok.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="logo-text light">TheWatchgirl<span>Brand</span></p>
+        <p class="muted">Educate first, sell second. Since <span data-founded>2022</span>.</p>
+      </div>
+      <div class="footer-links">
+        <a data-wa="Hello Watch Girl! I'd like to make an enquiry." href="#contact">Chat on WhatsApp</a>
+        <a data-catalog href="#contact">WhatsApp catalog</a>
+        <a data-social="TIKTOK_URL" href="#contact" hidden>TikTok</a>
+        <a data-social="INSTAGRAM_URL" href="#contact" hidden>Instagram</a>
+      </div>
+      <p class="muted small">&copy; <span id="year"></span> TheWatchgirl Brand. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" data-wa="Hello Watch Girl! I'd like to make an enquiry." href="#contact" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <!-- Carousel viewer -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
+    <div class="viewer-box">
+      <button class="viewer-close" aria-label="Close">&times;</button>
+      <h3 id="viewer-title"></h3>
+      <div class="viewer-stage">
+        <button class="viewer-nav prev" aria-label="Previous slide">&#8249;</button>
+        <div class="viewer-slide" id="viewer-slide"></div>
+        <button class="viewer-nav next" aria-label="Next slide">&#8250;</button>
+      </div>
+      <div class="viewer-dots" id="viewer-dots"></div>
+      <a class="viewer-link" id="viewer-link" target="_blank" rel="noopener" hidden>See the original post</a>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
