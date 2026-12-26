@@ -68,7 +68,7 @@
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; a.hidden = false; }
   });
 
-  var watchSvg = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="24" y="2" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="24" y="50" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M32 21v11l7 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="51" y="29" width="4" height="6" rx="1" fill="currentColor"/></svg>';
+  var watchSvg = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="24" y="2" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.75"/><rect x="24" y="50" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M32 21v11l7 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><rect x="51" y="29" width="4" height="6" rx="1" fill="currentColor"/></svg>';
 
   /* Shop */
   var products = window.TWG_PRODUCTS || [];
@@ -82,10 +82,10 @@
     } else {
       var ph = el("div", "placeholder"); ph.innerHTML = watchSvg; media.appendChild(ph);
     }
-    if (p.tag) media.appendChild(el("span", "product-tag", p.tag));
     var body = el("div", "product-body");
+    if (p.tag) body.appendChild(el("p", "product-cat", p.tag));
     body.appendChild(el("h3", null, p.name));
-    body.appendChild(el("p", null, p.note));
+    body.appendChild(el("p", "note", p.note));
     var foot = el("div", "product-foot");
     foot.appendChild(el("span", "price", p.price || "Ask for price"));
     var btn = el("a", "btn btn-dark btn-sm", "Ask on WhatsApp");
@@ -113,7 +113,6 @@
     } else {
       var ph = el("div", "talk-placeholder");
       ph.appendChild(el("span", "num", String(i + 1).padStart(2, "0")));
-      ph.appendChild(el("span", "t", t.title));
       cover.appendChild(ph);
     }
     var body = el("div", "talk-body");
@@ -194,7 +193,7 @@
     if (i === 0) d.open = true;
     var s = el("summary");
     var wrap = el("span");
-    if (item.category) { wrap.appendChild(el("span", "qa-cat", item.category)); wrap.appendChild(document.createElement("br")); }
+    if (item.category) { wrap.appendChild(el("span", "qa-cat", item.category)); }
     wrap.appendChild(document.createTextNode(item.q));
     s.appendChild(wrap);
     var a = el("div", "qa-a"); a.appendChild(el("p", null, item.a));

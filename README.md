@@ -28,3 +28,7 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 ## Meet the Watch Girl page
 
 A fun personal page about Moyinoluwa lives in `me/index.html`. On GitHub Pages it opens at `/me/` beside the shop.
+
+## Design notes
+
+Polished with the Unslop method (unslop by Damir Sokolovsky, @heydamir, CC BY 4.0): slate surfaces, warm paper sections, gold used sparingly, a 4px spacing grid, and a gold-and-cream watch drawn in code as the hero visual. The small minute-track mark before each section label is the site's signature detail.

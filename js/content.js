@@ -9,6 +9,7 @@
 /* ---------- 1. SHOP ----------
    image: put the photo in images/products/ and write its path,
           or leave "" to show the brand placeholder.
+   tag: a short category shown above the name.
    price: e.g. "₦85,000", or "" to show "Ask for price".
 */
 window.TWG_PRODUCTS = [
@@ -22,21 +23,21 @@ window.TWG_PRODUCTS = [
   {
     name: "TheWatchgirl Watch Box",
     note: "Our branded box to keep your watches dust-free, scratch-free and beautifully displayed.",
-    tag: "Signature",
+    tag: "Watch storage",
     price: "",
     image: ""
   },
   {
     name: "Everyday & Dress Watches",
     note: "Quartz and automatic pieces for work, church, owambe and everything in between.",
-    tag: "In stock",
+    tag: "Everyday",
     price: "",
     image: ""
   },
   {
     name: "Eyewear",
     note: "Frames and sunglasses, picked with the same eye we use for watches.",
-    tag: "New",
+    tag: "Frames and sunglasses",
     price: "",
     image: ""
   }
